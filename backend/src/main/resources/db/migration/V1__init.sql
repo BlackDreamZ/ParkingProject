@@ -50,10 +50,10 @@ CREATE TABLE booking (
   )
 );
 
--- A parking spot cannot have more than one active booking at the same time
+-- Парковка не может иметь больше 1 букинга
 CREATE UNIQUE INDEX uq_booking_spot_active ON booking (spot_id) WHERE active = true;
 
--- A car cannot occupy more than one spot at the same time
+-- Машина не может занимать больше 1 слота
 CREATE UNIQUE INDEX uq_booking_car_active ON booking (car_id) WHERE active = true;
 
 CREATE INDEX idx_booking_start_ts ON booking (start_ts DESC);

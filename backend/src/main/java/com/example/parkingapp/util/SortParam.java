@@ -2,10 +2,6 @@ package com.example.parkingapp.util;
 
 import java.util.Set;
 
-/**
- * Parses sort parameter "field,dir" and validates field using allow-list.
- * Example: sort=startTs,desc
- */
 public final class SortParam {
 
   public record Sort(String field, Direction direction) {}

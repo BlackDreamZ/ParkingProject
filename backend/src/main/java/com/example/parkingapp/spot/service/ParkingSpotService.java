@@ -45,7 +45,7 @@ public class ParkingSpotService {
   }
 
   public ParkingSpotDto get(long id) {
-    return repo.findById(id).orElseThrow(() -> new NotFoundException("Parking spot not found: " + id));
+    return repo.findById(id).orElseThrow(() -> new NotFoundException("Парковочное место не найдено: " + id));
   }
 
   @Transactional
@@ -62,7 +62,7 @@ public class ParkingSpotService {
   public ParkingSpotDto update(long id, UpsertParkingSpotRequest req) {
     try {
       int updated = repo.update(id, req.code(), req.address(), req.isActive(), req.note());
-      if (updated == 0) throw new NotFoundException("Parking spot not found: " + id);
+      if (updated == 0) throw new NotFoundException("Парковочное место не найдено: " + id);
       return get(id);
     } catch (DataIntegrityViolationException e) {
       throw conflictFromIntegrity(e);
@@ -73,7 +73,7 @@ public class ParkingSpotService {
   public void delete(long id) {
     int deleted = repo.delete(id);
     if (deleted == 0) {
-      throw new NotFoundException("Parking spot not found: " + id);
+      throw new NotFoundException("Парковочное место не найдено: " + id);
     }
   }
 
@@ -85,8 +85,8 @@ public class ParkingSpotService {
   private ConflictException conflictFromIntegrity(DataIntegrityViolationException e) {
     String msg = Integrity.rootMessage(e);
     if (msg.contains("uq_parking_spot_code")) {
-      return new ConflictException("Parking spot code must be unique");
+      return new ConflictException("Код парковочного места должен быть уникальным");
     }
-    return new ConflictException("Cannot save parking spot due to conflict");
+    return new ConflictException("Нельзя сохранить парковочное место из-за конфликта");
   }
 }

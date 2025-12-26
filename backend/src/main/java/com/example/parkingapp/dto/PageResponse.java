@@ -2,10 +2,6 @@ package com.example.parkingapp.dto;
 
 import java.util.List;
 
-/**
- * Generic page wrapper for list endpoints.
- * Page is 0-based.
- */
 public record PageResponse<T>(
     List<T> items,
     int page,

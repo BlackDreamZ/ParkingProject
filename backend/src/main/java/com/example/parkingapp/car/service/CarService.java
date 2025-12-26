@@ -44,7 +44,7 @@ public class CarService {
   }
 
   public CarDto get(long id) {
-    return repo.findById(id).orElseThrow(() -> new NotFoundException("Car not found: " + id));
+    return repo.findById(id).orElseThrow(() -> new NotFoundException("Машина не найдена: " + id));
   }
 
   @Transactional
@@ -63,7 +63,7 @@ public class CarService {
     ensureOwner(req.ownerId());
     try {
       int updated = repo.update(id, req.plate(), req.model(), req.ownerId());
-      if (updated == 0) throw new NotFoundException("Car not found: " + id);
+      if (updated == 0) throw new NotFoundException("Машина не найдена: " + id);
       return get(id);
     } catch (DataIntegrityViolationException e) {
       throw conflictFromIntegrity(e);
@@ -74,13 +74,13 @@ public class CarService {
   public void delete(long id) {
     int deleted = repo.delete(id);
     if (deleted == 0) {
-      throw new NotFoundException("Car not found: " + id);
+      throw new NotFoundException("Машина не найдена: " + id);
     }
   }
 
   private void ensureOwner(long ownerId) {
     if (!repo.ownerExists(ownerId)) {
-      throw new NotFoundException("Owner not found: " + ownerId);
+      throw new NotFoundException("Владелец не найден: " + ownerId);
     }
   }
 
@@ -92,8 +92,8 @@ public class CarService {
   private ConflictException conflictFromIntegrity(DataIntegrityViolationException e) {
     String msg = Integrity.rootMessage(e);
     if (msg.contains("uq_car_plate")) {
-      return new ConflictException("Car plate must be unique");
+      return new ConflictException("Госномер должен быть уникальным");
     }
-    return new ConflictException("Cannot save car due to conflict");
+    return new ConflictException("Невозможно сохранить машину из-за конфликта");
   }
 }

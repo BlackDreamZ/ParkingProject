@@ -6,7 +6,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * Dev CORS: allow local frontend dev servers.
- * В проде лучше ограничить конкретным доменом.
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {

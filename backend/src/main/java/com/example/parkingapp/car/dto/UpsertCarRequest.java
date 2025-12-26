@@ -5,13 +5,13 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 public record UpsertCarRequest(
-    @NotBlank(message = "plate is required")
-    @Size(max = 20, message = "plate max length is 20")
+    @NotBlank(message = "Госномер обязателен")
+    @Size(max = 20, message = "Максимальная длина регистрационного знака 20")
     String plate,
 
-    @Size(max = 120, message = "model max length is 120")
+    @Size(max = 120, message = "Максимальная длина модели 120")
     String model,
 
-    @Positive(message = "ownerId must be positive")
+    @Positive(message = "Идентификатор должен быть числом")
     long ownerId
 ) {}

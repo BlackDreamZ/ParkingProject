@@ -4,10 +4,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record UpsertOwnerRequest(
-    @NotBlank(message = "fullName is required")
-    @Size(max = 200, message = "fullName max length is 200")
+    @NotBlank(message = "Полное имя обязательно")
+    @Size(max = 200, message = "Максимальная длина ФИО 200")
     String fullName,
 
-    @Size(max = 50, message = "phone max length is 50")
+    @Size(max = 50, message = "Максимальная длина номера 50")
     String phone
 ) {}

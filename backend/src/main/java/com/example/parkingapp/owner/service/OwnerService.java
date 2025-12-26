@@ -40,7 +40,7 @@ public class OwnerService {
   }
 
   public OwnerDto get(long id) {
-    return repo.findById(id).orElseThrow(() -> new NotFoundException("Owner not found: " + id));
+    return repo.findById(id).orElseThrow(() -> new NotFoundException("Владелец не найден: " + id));
   }
 
   @Transactional
@@ -53,7 +53,7 @@ public class OwnerService {
   public OwnerDto update(long id, UpsertOwnerRequest req) {
     int updated = repo.update(id, req.fullName(), req.phone());
     if (updated == 0) {
-      throw new NotFoundException("Owner not found: " + id);
+      throw new NotFoundException("Владелец не найден: " + id);
     }
     return get(id);
   }
@@ -62,7 +62,7 @@ public class OwnerService {
   public void delete(long id) {
     int deleted = repo.delete(id);
     if (deleted == 0) {
-      throw new NotFoundException("Owner not found: " + id);
+      throw new NotFoundException("Владелец не найден: " + id);
     }
   }
 

@@ -5,15 +5,15 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record UpsertParkingSpotRequest(
-    @NotBlank(message = "code is required")
-    @Size(max = 50, message = "code max length is 50")
+    @NotBlank(message = "Код обязателен")
+    @Size(max = 50, message = "Максимальная длина кода 50")
     String code,
 
-    @NotBlank(message = "address is required")
-    @Size(max = 255, message = "address max length is 255")
+    @NotBlank(message = "Адрес обязателен")
+    @Size(max = 255, message = "Максимальная длина адреса 255")
     String address,
 
-    @NotNull(message = "isActive is required")
+    @NotNull(message = "isActive обязателен")
     Boolean isActive,
 
     String note

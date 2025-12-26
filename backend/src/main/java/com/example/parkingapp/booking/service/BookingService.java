@@ -66,10 +66,10 @@ public class BookingService {
   @Transactional
   public BookingDto create(CreateBookingRequest req) {
     if (!repo.existsSpot(req.spotId())) {
-      throw new NotFoundException("Parking spot not found: " + req.spotId());
+      throw new NotFoundException("Парковочный слот не найден: " + req.spotId());
     }
     if (!repo.existsCar(req.carId())) {
-      throw new NotFoundException("Car not found: " + req.carId());
+      throw new NotFoundException("Автомобиль не найден: " + req.carId());
     }
 
     long bookingId;
@@ -80,7 +80,7 @@ public class BookingService {
     }
 
     return repo.findById(bookingId)
-        .orElseThrow(() -> new NotFoundException("Booking not found after create: " + bookingId));
+        .orElseThrow(() -> new NotFoundException("Бронь не найдена после создания: " + bookingId));
   }
 
   @Transactional
@@ -89,25 +89,25 @@ public class BookingService {
     if (updated == 0) {
       var activeOpt = repo.findActiveFlag(bookingId);
       if (activeOpt.isEmpty()) {
-        throw new NotFoundException("Booking not found: " + bookingId);
+        throw new NotFoundException("Бронь не найдена: " + bookingId);
       }
       if (!activeOpt.get()) {
-        throw new BadRequestException("Booking is already released: " + bookingId);
+        throw new BadRequestException("Бронирование уже завершено: " + bookingId);
       }
-      throw new BadRequestException("Cannot release booking: " + bookingId);
+      throw new BadRequestException("Невозможно оформить бронирование: " + bookingId);
     }
     return repo.findById(bookingId)
-        .orElseThrow(() -> new NotFoundException("Booking not found: " + bookingId));
+        .orElseThrow(() -> new NotFoundException("Бронирование не найдено: " + bookingId));
   }
 
   @Transactional
   public BookingDto setPaid(long bookingId, boolean paid) {
     int updated = repo.setPaid(bookingId, paid);
     if (updated == 0) {
-      throw new NotFoundException("Booking not found: " + bookingId);
+      throw new NotFoundException("Бронь не найдена: " + bookingId);
     }
     return repo.findById(bookingId)
-        .orElseThrow(() -> new NotFoundException("Booking not found: " + bookingId));
+        .orElseThrow(() -> new NotFoundException("Бронь не найдена: " + bookingId));
   }
 
   private int clampSize(int size) {
@@ -118,11 +118,11 @@ public class BookingService {
   private ConflictException conflictFromIntegrity(DataIntegrityViolationException e) {
     String msg = Integrity.rootMessage(e);
     if (msg.contains("uq_booking_spot_active")) {
-      return new ConflictException("Parking spot already occupied");
+      return new ConflictException("Парковочный слот уже занят");
     }
     if (msg.contains("uq_booking_car_active")) {
-      return new ConflictException("Car already has an active booking");
+      return new ConflictException("Машина уже заняла парковочное место");
     }
-    return new ConflictException("Cannot create booking due to conflict");
+    return new ConflictException("Невозможно забронировать из-за конфликта");
   }
 }

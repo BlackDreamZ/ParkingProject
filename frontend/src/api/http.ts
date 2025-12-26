@@ -2,7 +2,7 @@ import axios from 'axios'
 
 /**
  * В dev используем Vite proxy: baseURL = '' и запросы на /api идут на backend.
- * В prod можно задать VITE_API_BASE_URL, например 'https://example.com'.
+ * В prod можно задать VITE_API_BASE_URL
  */
 export const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL ?? '',

@@ -167,7 +167,6 @@ function openCreate() {
   form.model = null
   form.ownerId = null
   dlgVisible.value = true
-  // so dropdown isn't empty
   if (ownerOptions.value.length === 0) prefillOwners()
 }
 
@@ -178,7 +177,6 @@ function openEdit(row: CarDto) {
   form.ownerId = row.ownerId
   dlgVisible.value = true
 
-  // add "current" option so select can render label immediately
   if (!ownerOptions.value.some((o) => o.id === row.ownerId)) {
     ownerOptions.value = [{ id: row.ownerId, fullName: row.ownerFullName, phone: null, createdAt: '' }, ...ownerOptions.value]
   }

@@ -177,7 +177,6 @@ async function onPaidToggle(id: number, val: boolean) {
   }
 }
 
-// Create booking dialog
 const dlgVisible = ref(false)
 const dlgLoading = ref(false)
 const form = reactive<{ spotId: number | null; carId: number | null }>({ spotId: null, carId: null })
@@ -189,7 +188,6 @@ const rules: FormRules = {
 
 const formRef = ref<FormInstance>()
 
-// Remote spot select
 const spotsLoading = ref(false)
 const spotOptions = ref<ParkingSpotDto[]>([])
 
@@ -223,7 +221,6 @@ const onSpotSearch = useDebounced(async (q: string) => {
   }
 }, 300)
 
-// Remote car select
 const carsLoading = ref(false)
 const carOptions = ref<CarDto[]>([])
 
@@ -249,7 +246,6 @@ const onCarSearch = useDebounced(async (q: string) => {
   if (query.length < 2) return
   carsLoading.value = true
   try {
-    // backend умеет фильтровать по plate и owner; здесь просто пробуем оба
     const resp = await fetchCars({ plate: query, owner: query, page: 0, size: 20, sort: 'createdAt,desc' })
     carOptions.value = resp.items
   } catch (e) {

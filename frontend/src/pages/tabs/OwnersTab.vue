@@ -84,7 +84,6 @@ function onSize(s: number) {
   load({ query: q.value, size: s, page: 0 })
 }
 
-// Dialog state
 const dlgVisible = ref(false)
 const dlgLoading = ref(false)
 const editId = ref<number | null>(null)
