@@ -89,7 +89,7 @@ sudo docker compose up -d
 - `POST /api/bookings/{id}/release`
 - `POST /api/bookings/{id}/pay` `{ "paid": true }`
 
-## Как обновить дамп
+## Как обновить дамп бд
 Из корня проекта:
 
 ```bash
