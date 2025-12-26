@@ -1,5 +1,26 @@
 # Парковочное приложение
 
+## Frontend (Vue 3 + Pinia + Vite + Element Plus)
+
+### Установка зависимостей
+```bash
+cd frontend
+npm i
+```
+
+### Запуск dev-сервера
+```bash
+cd frontend
+npm run dev
+```
+
+По умолчанию фронт стартует на `http://localhost:5173`.
+
+- API проксируется на backend через Vite proxy:
+    - запросы на `/api/**` идут на `http://localhost:8080`
+
+proxy в `vite.config.ts`
+
 ## Требования
 - Docker + Docker Compose
 - Java 17+ (рекомендуется)
@@ -67,3 +88,16 @@ sudo docker compose up -d
 - `POST /api/bookings` `{ "spotId": 1, "carId": 10 }`
 - `POST /api/bookings/{id}/release`
 - `POST /api/bookings/{id}/pay` `{ "paid": true }`
+
+## Как обновить дамп
+Из корня проекта:
+
+```bash
+chmod +x scripts/dump_db.sh
+./scripts/dump_db.sh
+```
+
+Скрипт ожидает сервис `postgres` (как в docker-compose.yml) и креды:
+- DB: `parking`
+- USER: `parking`
+- PASS: `parking`

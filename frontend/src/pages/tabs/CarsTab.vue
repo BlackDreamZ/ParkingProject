@@ -66,7 +66,7 @@
             <el-option v-for="o in ownerOptions" :key="o.id" :label="ownerLabel(o)" :value="o.id" />
           </el-select>
 
-          <div class="hint">Если список пуст — начни вводить ФИО, или открой дропдаун (подтянем первых 20).</div>
+          <div class="hint">Начните вводить ФИО</div>
         </el-form-item>
       </el-form>
 
