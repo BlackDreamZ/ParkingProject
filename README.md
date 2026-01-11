@@ -61,7 +61,7 @@ sudo docker compose up -d
 - Ответ пагинации: `{ items, page, size, totalItems, totalPages }`.
 - Ошибки API: единый формат `ApiError` (для 400/404/409/500).
 
-## Endpoints (commit 5)
+## Endpoints
 ### Owners
 - `GET /api/owners?query=...&page=0&size=20&sort=fullName,asc`
 - `GET /api/owners/{id}`
